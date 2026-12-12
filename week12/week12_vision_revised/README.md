@@ -25,9 +25,30 @@
 
 Notebook從`week12`資料夾開啟時會自動找到這些檔案；Colab請把它們上傳到目前資料夾。繁中、手寫與複雜版面都需要另外用合法圖片實測。
 
+> **✏️ 我的作業圖片**（放在本資料夾，不在`sample_data/`）
+>
+> | 檔案 | 內容 | 人工基準 |
+> |---|---|---|
+> | `my_receipt_normal.png` | 自製虛構收據「星期三測試咖啡館 WED TEST CAFE」：日期 2026/12/05、品項 170＋60＋60、合計 TWD 290 | date = 2026/12/05；total = 290 |
+> | `my_receipt_missing_date.png` | 同上，但第 2 行沒有日期（資訊不足） | date = null；total = 290 |
+>
+> 兩張都以 Python Pillow 產生（由 Claude 協助製作），圖下方標示「虛構測試資料，非真實收據」，不含個資。
+
 ## 安裝與啟動
 
 沿用Windows／Python 3.14；直接依賴版本在`requirements.txt`。既有環境先確認，不要覆蓋原本的`.venv`。
+
+> **✏️ 我的實際版本與模式**
+>
+> | 項目 | 內容 |
+> |---|---|
+> | 任務／模式 | 收據抽取／真實 API |
+> | 模型與 detail | `gpt-5.4-mini`、`auto` |
+> | Python（本機執行 App） | Python 3.13.17 |
+> | Python（Colab 執行 Notebook） | 3.13（依 Notebook 安裝輸出） |
+> | 套件（`requirements.txt` 固定） | streamlit 1.63.0、openai 2.49.0、python-dotenv 1.2.3、pillow 12.3.0 |
+> | 啟動指令 | `.\.venv\Scripts\python.exe -m streamlit run student/app.py`（在 `week12/week12_vision_revised` 資料夾） |
+> | 金鑰 | 放在本資料夾的 `.env`，已被 `.gitignore` 排除，沒有上傳 |
 
 ```powershell
 cd week12/week12_vision_revised
@@ -105,6 +126,18 @@ App沒有錄音功能，語音的部分只在Notebook做：範例音檔 → `gpt
 
 學生正常與不足兩筆共2次（課堂B與作業可共用）；detail選做加1次，額外重跑另記。
 
+> **✏️ 我的實際請求次數**
+>
+> | 項目 | 次數 |
+> |---|---|
+> | 作業：App 收據抽取，正常＋資訊不足各 1 次 | 2 次（input 各 1,267 tokens；output 211、157） |
+> | 課堂示範：Notebook 第 6、6-1、6-2、7 節各 2 次 | 8 次 |
+> | 額外：App 圖片問答、範例收據（`vision_record.json`） | 1 次 |
+> | detail 比較、語音選讀（12-1） | 0 次（未做） |
+> | 合計 | 11 次 |
+>
+> 改滑桿、rerun、下載紀錄與 10-1 讀回都沒有再呼叫 API。
+
 ## 教師實測紀錄（API出問題時的備援）
 
 老師課前在Notebook第6節、6-1、6-2與第7節開啟`RUN_VISION_API`、`RUN_SCENE_API`、`RUN_SCREEN_API`與`RUN_RECEIPT_API`實跑（共8次），再開啟第8節的`SAVE_TEACHER_RECORD`，就會在Notebook資料夾存下`teacher_vision_record.json`（日期、模型、送出圖片的SHA-256、回答或抽取結果與usage，不含金鑰、原圖或Base64）。
@@ -115,6 +148,36 @@ App沒有錄音功能，語音的部分只在Notebook做：範例音檔 → `gpt
 - A是唯一的程式實作；B是回看原圖判讀：看錯、補造、格式失敗、合理看不到要分開記。核心150分鐘＋休息10分鐘＋排障20分鐘。
 - 課後45～60分鐘：同一個App選問答或抽取，換一張自己製作或有授權、沒有個資的圖片；交學生Notebook、App、原圖、正常與不足兩份紀錄與README。至少核對一個日期或數字及它在原圖上的位置，以及一個錯誤或邊界的處理與重測。
 - 評量40／30／20／10：A與輸入、B證據、錯誤修正、可重現與反思。不需要部署、OCR或雲端資源。沿用整學期Repo與既有表單，教師答案不隨學生包發放。
+
+### ✏️ 我的作業紀錄
+
+**繳交檔案：** `student/app.py`（已完成 A：Base64 編碼、組 data URL、回傳「文字＋圖片」兩個 dict）、`my_receipt_normal.png`、`my_receipt_missing_date.png`、`vision_record_normal.json`、`vision_record_missing_date.json`、上層的學生 Notebook（A 自我檢查、課堂 9-1 B 表、作業 B 表、10-1 讀回、邊界測試）與本 README。`vision_record.json` 是額外一筆範例收據的圖片問答紀錄，不屬於作業主要兩筆。B 表全部使用我自己的 API 結果，沒有引用教師實測紀錄。
+
+**1. 正常與資訊不足各一筆（回看原圖後的判斷）**
+
+| 圖片 | 預期 | 模型實際 | 判斷 |
+|---|---|---|---|
+| `my_receipt_normal.png`（正常） | date = 2026/12/05、total = 290 | merchant = WED TEST CAFE，date = 2026/12/05，total = 290，visible_text 七行都與原圖相同 | 正確。merchant 只取英文名，原圖第 1 行中英文並列，屬合理寫法 |
+| `my_receipt_missing_date.png`（資訊不足） | date = null 並寫原因，total = 290 | date = null，warnings 寫「圖片中未見明確日期，因此 date 無法確認」；total = 290 | 合理看不到（date）；沒有補造日期 |
+
+兩份紀錄都用 Notebook 10-1 讀回，原圖的 SHA-256 與紀錄相同（`36142faf…`、`9b9e0060…`）。通過只代表紀錄對得上圖，內容是否正確由我回看原圖判斷。
+
+**2. 人工核對一個日期與一個數字（含原圖位置）：** 正常版的日期在第 2 行「日期：2026/12/05」，總額在第 6 行「合計 TWD 290」，兩者都與模型相同；品項 170 ＋ 60 ＋ 60 ＝ 290，與合計一致。缺日期版的第 2 行是空白，沒有日期。
+
+**3. 一個邊界的處理與重測**
+
+- 預期：空白問題、`detail="ultra"` 都在組 content 時被擋下，不送出請求。
+- 實際（假圖，0 次 API）：空白問題 → `ValueError`「問題須為1至300字元」；`detail="ultra"` → `ValueError`「課堂只選auto、low、high」。
+- 處理：不需要改程式，輸入檢查在 `build_image_content` 前段就會停止。
+- 重測：改成合法輸入（「圖中有什麼？」、auto）後正常組出兩個 dict，印出「重測通過」。
+
+**4. 未測項目與限制**
+
+- 未測：detail 設為 low／high 的比較；Notebook 12-1 語音轉文字與語音問收據；手寫、複雜版面與真實拍攝的收據；Streamlit Cloud 部署。
+- 只測了兩張虛構圖，樣本很少，不能據此推論整體準確率。
+- 格式通過不代表內容正確；`visible_text` 也是模型寫的，可能和欄位一起抄錯，所以日期與總額都要回看原圖。
+
+**5. 反思：** 這次兩筆都沒有看錯或補造，缺日期那張也正確填了 null，不過原因是圖片簡單、字很清楚。我覺得最重要的習慣是：不要因為 JSON 格式通過就當成正確，還是要自己回看原圖，確認日期在第幾行、總額和品項加總是否一致。
 
 ## 重建與驗證
 
