@@ -1,0 +1,36 @@
+{
+  "task": "圖片問答",
+  "question": "圖片中的日期與總額為何？請附可見原文及不確定處。",
+  "detail": "auto",
+  "model": "gpt-5.4-mini",
+  "mode": "真實API",
+  "filename": "receipt_clear.png",
+  "image": {
+    "mime_type": "image/png",
+    "width": 1000,
+    "height": 800,
+    "original_format": "PNG",
+    "original_bytes": 34282,
+    "sent_bytes": 34282,
+    "original_sha256": "6b34f1e2ce6249ea69af79d536e2215287f19d0dc55659011755e56fc8a127b6",
+    "sent_sha256": "6b34f1e2ce6249ea69af79d536e2215287f19d0dc55659011755e56fc8a127b6"
+  },
+  "result": "以下依圖片可直接確認：\n\n- 日期：2026-11-11\n- 總額：300\n- 幣別：TWD（圖片可見「TOTAL TWD」）\n\n可見原文：\n- `Date: 2026-11-11`\n- `TOTAL TWD 300`\n\n不確定處：\n- 圖片底部寫有 `Fictional test data. Not a real receipt.`，表示這不是正式收據，因此僅能確認圖片上顯示的日期與總額，無法確認其真實交易意義。",
+  "usage": {
+    "input_tokens": 1117,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 129,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1246
+  },
+  "needs_human_review": true
+}

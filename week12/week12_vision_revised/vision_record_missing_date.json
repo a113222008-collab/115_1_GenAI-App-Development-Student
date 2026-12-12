@@ -1,0 +1,61 @@
+{
+  "task": "收據抽取",
+  "question": "抽取這張收據的商家、日期與總額，列關鍵可見文字及不確定處。",
+  "detail": "auto",
+  "model": "gpt-5.4-mini",
+  "mode": "真實API",
+  "filename": "my_receipt_missing_date.png",
+  "image": {
+    "mime_type": "image/png",
+    "width": 1000,
+    "height": 860,
+    "original_format": "PNG",
+    "original_bytes": 50067,
+    "sent_bytes": 45232,
+    "original_sha256": "9b9e0060fc7e109900ca8710b9c35104591c834210614f3a8d1ee5a7b74a0d00",
+    "sent_sha256": "3a7ee2dd000d45209dfa5e5f50398e4bc47375812a9bb6666a85a3f1959467a0"
+  },
+  "result": {
+    "merchant": "WED TEST CAFE",
+    "date": null,
+    "total": 290,
+    "visible_text": [
+      "星期三測試咖啡館",
+      "WED TEST CAFE",
+      "拿鐵",
+      "2 x 85",
+      "170",
+      "肉桂捲",
+      "1 x 60",
+      "60",
+      "瓶裝水",
+      "3 x 20",
+      "60",
+      "合計 TWD",
+      "290",
+      "虛構測試資料，非真實收據。"
+    ],
+    "warnings": [
+      "圖片中未見明確日期，因此 date 無法確認。",
+      "可見「合計 TWD 290」，因此總額取 290；幣別為 TWD。",
+      "圖片底部明示為測試資料，非真實收據。"
+    ]
+  },
+  "usage": {
+    "input_tokens": 1267,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      }
+    },
+    "output_tokens": 157,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1424
+  },
+  "needs_human_review": true
+}
