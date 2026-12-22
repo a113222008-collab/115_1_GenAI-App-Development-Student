@@ -1,0 +1,83 @@
+{
+  "answer": "在 **Streamlit Community Cloud** 部署時，`requirements.txt` 可以放在：\n\n1. **GitHub repo 的根目錄**\n2. **你的 app 入口檔案（entrypoint）所在的同一個資料夾**\n\n官方文件明確寫到：Python requirements files should be placed either in the root of your repository or in the same directory as your app's entrypoint file。([docs.streamlit.io](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies))\n\n補充一下：\n- 如果你的 app 入口檔在根目錄，常見結構是 `requirements.txt` 跟 app 檔案放一起。([docs.streamlit.io](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization))\n- 如果入口檔在子資料夾，`requirements.txt` 也可以放在根目錄，或放在同一個子資料夾。([docs.streamlit.io](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization))\n\n如果你要，我也可以直接幫你畫出一個最常見的專案目錄範例。",
+  "citations": [
+    {
+      "title": "App dependencies for your Community Cloud app - Streamlit Docs",
+      "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies"
+    },
+    {
+      "title": "File organization for your Community Cloud app - Streamlit Docs",
+      "url": "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization"
+    }
+  ],
+  "consulted_urls": [
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/file-organization",
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies",
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app",
+    "https://docs.streamlit.io/deploy/concepts/dependencies",
+    "https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app/upgrade-python",
+    "https://docs.streamlit.io/develop/tutorials/chat-and-llm-apps/llm-quickstart",
+    "https://docs.streamlit.io/develop/tutorials/authentication/microsoft",
+    "https://docs.streamlit.io/develop/tutorials/authentication/google",
+    "https://docs.streamlit.io/develop/tutorials/databases/mysql",
+    "https://docs.streamlit.io/knowledge-base/dependencies/install-package-not-pypi-conda-available-github",
+    "https://docs.streamlit.io/develop/tutorials/databases/prisma-postgres",
+    "https://docs.streamlit.io/develop/tutorials/databases/aws-s3"
+  ],
+  "search_queries": [
+    "requirements.txt location deployment site:docs.streamlit.io Streamlit Community Cloud",
+    "requirements.txt app root Streamlit Community Cloud site:docs.streamlit.io"
+  ],
+  "question": "Streamlit Community Cloud部署時requirements.txt應放哪裡？",
+  "task": {
+    "query": "requirements.txt location deployment",
+    "allowed_domains": [
+      "docs.streamlit.io"
+    ]
+  },
+  "model": "gpt-5.4-mini",
+  "function_call": {
+    "name": "prepare_search",
+    "call_id": "call_08af30bf53514f05bcb142a2c9567cdf",
+    "arguments": {
+      "search_query": "requirements.txt location deployment",
+      "scope": "Streamlit"
+    }
+  },
+  "queried_at_utc": "2026-12-22T09:03:20.906198+00:00",
+  "publication_date": null,
+  "usage": [
+    {
+      "input_tokens": 410,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        }
+      },
+      "output_tokens": 28,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 438
+    },
+    {
+      "input_tokens": 8715,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        }
+      },
+      "output_tokens": 305,
+      "output_tokens_details": {
+        "reasoning_tokens": 70
+      },
+      "total_tokens": 9020
+    }
+  ]
+}

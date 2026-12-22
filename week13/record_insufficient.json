@@ -1,0 +1,87 @@
+{
+  "answer": "根據我查到的 **Python 官方網站/文件**，**沒有找到 Python 3.20 的正式發布日期**；目前官方頁面只列到 **Python 3.16 pre-release（預計 2027-10-06）**，而且已正式發布的版本頁面也只顯示到 3.15 系列。([python.org](https://www.python.org/downloads/?keys=latest))\n\n另外，官方文件只提到某些功能「**會在 Python 3.20 移除**」，但**這不等於 3.20 已經有正式發布日**。([docs.python.org](https://docs.python.org/3.15/whatsnew/3.15.html))\n\n所以結論是：**截至我查到的官方資料，Python 3.20 的正式發布日尚未在官方文件中標示，無法確定。** ([python.org](https://www.python.org/doc/versions/))\n\n如果你要，我可以再幫你查 **Python 官方 release schedule / PEP** 裡是否有 3.20 的規劃日期。",
+  "citations": [
+    {
+      "title": "Download Python | Python.org",
+      "url": "https://www.python.org/downloads/?keys=latest"
+    },
+    {
+      "title": "What’s new in Python 3.15 — Python 3.15.3 documentation",
+      "url": "https://docs.python.org/3.15/whatsnew/3.15.html"
+    },
+    {
+      "title": "Python documentation by version | Python.org",
+      "url": "https://www.python.org/doc/versions/"
+    }
+  ],
+  "consulted_urls": [
+    "https://www.python.org/getit/",
+    "https://www.python.org/doc/versions/",
+    "https://www.python.org/downloads/?keys=latest",
+    "https://www.python.org/downloads/?capid=26",
+    "https://www.python.org/downloads/?utm-content=online",
+    "https://docs.python.org/3.15/whatsnew/3.15.html",
+    "https://docs.python.org/pa/3/whatsnew/3.15.html",
+    "https://www.python.org/downloads/?pStoreID=1800members%2F1000%27%5B0%5D",
+    "https://www.python.org/downloads/?pStoreID=hp_education%27%5B0%5D",
+    "https://www.python.org/downloads/?source=post_page-----bc81f31c103c---------------------------------------",
+    "https://www.python.org/downloads/?c=ricarthlima",
+    "https://docs.python.org/3/deprecations/index.html"
+  ],
+  "search_queries": [
+    "Python 3.20 release date"
+  ],
+  "question": "Python 3.20 確定哪天正式發布？",
+  "task": {
+    "query": "Python 3.20 release date",
+    "allowed_domains": [
+      "docs.python.org",
+      "www.python.org"
+    ]
+  },
+  "model": "gpt-5.4-mini",
+  "function_call": {
+    "name": "prepare_search",
+    "call_id": "call_55e94ac10f4943029ad8fe3120e3c11e",
+    "arguments": {
+      "search_query": "Python 3.20 release date",
+      "scope": "Python"
+    }
+  },
+  "queried_at_utc": "2026-12-22T09:05:01.616600+00:00",
+  "publication_date": null,
+  "usage": [
+    {
+      "input_tokens": 410,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        }
+      },
+      "output_tokens": 29,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 439
+    },
+    {
+      "input_tokens": 8806,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cached_tokens": 2304,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        }
+      },
+      "output_tokens": 308,
+      "output_tokens_details": {
+        "reasoning_tokens": 41
+      },
+      "total_tokens": 9114
+    }
+  ]
+}
