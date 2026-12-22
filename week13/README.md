@@ -16,6 +16,7 @@
 
 ```powershell
 cd week13/week13_web_tools_revised
+本機用:cd week13/student
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
