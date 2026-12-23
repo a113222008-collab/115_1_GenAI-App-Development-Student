@@ -21,7 +21,7 @@
 - 引用代號：s1
 - 網址：https://docs.streamlit.io/develop/concepts/architecture/forms
 - 原文依據："For widgets inside a form, the script will rerun when the form is submitted"
-- 核對結果：原文支持這個說法。
+- 核對結果：原文支持這個說法。2026-12-23開啟網頁比對，網頁仍有這句。
 - 限制：只讀到該頁前3000字元；這個說法只適用於表單內的元件，表單外的元件改值就會重跑。
 
 ## 第2題：可能不足題
@@ -45,7 +45,7 @@
 - 引用代號：s1
 - 網址：https://docs.streamlit.io/develop/quick-reference/release-notes
 - 原文依據（pages中讀到的文字）："Version 1.69.0 (latest)"、"Release date: December 21, 2026"
-- 核對結果：讀到的原文支持版本與日期。原文沒有提到2.0版。
+- 核對結果：原文支持版本與日期。2026-12-23比對網頁（擷取的存檔版本）：最新版為1.69.0、發布日期December 21, 2026，該頁沒有提到2.0版。
 - 錯誤或限制：
   - 答案開頭直接說「沒有」，超出了讀到的內容。只能說「這次讀到的原文沒有看到2.0版的發布日期」，不能說「官方沒有公布」。
   - 只讀了s1的前3000字元；s2（2026年版本紀錄）和s4（預覽版功能）沒有讀。
