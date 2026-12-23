@@ -1,0 +1,137 @@
+{
+  "question": "在Streamlit表單裡，修改輸入值和按下提交按鈕，分別何時讓程式重新執行？請找官方依據。",
+  "model": "gpt-5.4-mini",
+  "steps": [
+    {
+      "turn": 1,
+      "tool": "search_official",
+      "arguments": {
+        "search_query": "form submit rerun widgets changed rerun",
+        "scope": "Streamlit"
+      },
+      "result": {
+        "summary": "If you’re seeing a form submit cause a rerun and widgets seem to “change” on submit, that’s expected Streamlit behavior: widgets inside `st.form` don’t send updates to Python until the form is submitted, and then the script reruns with all submitted values applied. ([docs.streamlit.io](https://docs.streamlit.io/develop/concepts/architecture/forms))\n\nA key point: widgets **outside** a form rerun the app when they’re committed, while widgets **inside** a form defer reruns until submit. Also, `st.rerun()` stops the current run immediately, and if it’s triggered from a callback, any other changed widgets from that same interaction are applied to session state but may not render until the next full rerun. ([docs.streamlit.io](https://docs.streamlit.io/develop/concepts/architecture/forms))\n\nIf your goal is to update one part of the app only, Streamlit recommends using **fragments** and targeted `st.rerun(\"fragment_key\")` from a widget callback. If your goal is to batch multiple inputs before any Python work happens, keep them inside a form and handle logic after `st.form_submit_button`. ([docs.streamlit.io](https://docs.streamlit.io/develop/api-reference/execution-flow/st.rerun))\n\nIf you want, I can show a minimal example for:\n1. form submit rerun behavior, or  \n2. avoiding extra reruns when widgets change.",
+        "candidates": [
+          {
+            "source_id": "s1",
+            "url": "https://docs.streamlit.io/develop/concepts/architecture/forms"
+          },
+          {
+            "source_id": "s2",
+            "url": "https://docs.streamlit.io/knowledge-base/using-streamlit/avoid-full-script-reruns"
+          },
+          {
+            "source_id": "s3",
+            "url": "https://docs.streamlit.io/develop/api-reference/execution-flow/st.rerun"
+          },
+          {
+            "source_id": "s4",
+            "url": "https://docs.streamlit.io/develop/concepts/design/performance"
+          },
+          {
+            "source_id": "s5",
+            "url": "https://docs.streamlit.io/get-started/fundamentals/main-concepts"
+          },
+          {
+            "source_id": "s6",
+            "url": "https://docs.streamlit.io/develop/api-reference/widgets/st.number_input"
+          },
+          {
+            "source_id": "s7",
+            "url": "https://docs.streamlit.io/develop/concepts/architecture/session-state"
+          },
+          {
+            "source_id": "s8",
+            "url": "https://docs.streamlit.io/develop/api-reference/data/st.data_editor?trk=article-ssr-frontend-pulse_little-text-block"
+          },
+          {
+            "source_id": "s9",
+            "url": "https://docs.streamlit.io/develop/api-reference/execution-flow"
+          },
+          {
+            "source_id": "s10",
+            "url": "https://docs.streamlit.io/develop/api-reference/widgets/st.text_input"
+          },
+          {
+            "source_id": "s11",
+            "url": "https://docs.streamlit.io/develop/api-reference/widgets/st.selectbox"
+          },
+          {
+            "source_id": "s12",
+            "url": "https://docs.streamlit.io/develop/api-reference/widgets/st.text_area"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "tool": "read_official_page",
+      "arguments": {
+        "source_id": "s1"
+      },
+      "result": {
+        "ok": true,
+        "text": "Using forms\nWhen you don't want to rerun your script with each input made by a user,\nst.form\nis here to help! Forms make it easy to batch user input into a single rerun. This guide to using forms provides examples and explains how users interact with forms.\nExample\nIn the following example, a user can set multiple parameters to update the map. As the user changes the parameters, the script will not rerun and the map will not update. When the user submits the form with the button labeled \"\nUpdate map\n\", the script reruns and the map updates.\nIf at any time the user clicks \"\nGenerate new points\n\" which is outside of the form, the script will rerun. If the user has any unsubmitted changes within the form, these will\nnot\nbe sent with the rerun. All changes made to a form will only be sent to the Python backend when the form itself is submitted.\nView source code\nexpand_more\nPython\nimport streamlit as st\nimport pandas as pd\nimport numpy as np\n\ndef get_data():\n    df = pd.DataFrame({\n        \"lat\": np.random.randn(200) / 50 + 37.76,\n        \"lon\": np.random.randn(200) / 50 + -122.4,\n        \"team\": ['A','B']*100\n    })\n    return df\n\nif st.button('Generate new points'):\n    st.session_state.df = get_data()\nif 'df' not in st.session_state:\n    st.session_state.df = get_data()\ndf = st.session_state.df\n\nwith st.form(\"my_form\"):\n    header = st.columns([1,2,2])\n    header[0].subheader('Color')\n    header[1].subheader('Opacity')\n    header[2].subheader('Size')\n\n    row1 = st.columns([1,2,2])\n    colorA = row1[0].color_picker('Team A', '#0000FF')\n    opacityA = row1[1].slider('A opacity', 20, 100, 50, label_visibility='hidden')\n    sizeA = row1[2].slider('A size', 50, 200, 100, step=10, label_visibility='hidden')\n\n    row2 = st.columns([1,2,2])\n    colorB = row2[0].color_picker('Team B', '#FF0000')\n    opacityB = row2[1].slider('B opacity', 20, 100, 50, label_visibility='hidden')\n    sizeB = row2[2].slider('B size', 50, 200, 100, step=10, label_visibility='hidden')\n\n    st.form_submit_button('Update map')\n\nalphaA = int(opacityA*255/100)\nalphaB = int(opacityB*255/100)\n\ndf['color'] = np.where(df.team=='A',colorA+f'{alphaA:02x}',colorB+f'{alphaB:02x}')\ndf['size'] = np.where(df.team=='A',sizeA, sizeB)\n\nst.map(df, size='size', color='color')\nBuilt with Streamlit 🎈\nFullscreen\nopen_in_new\nUser interaction\nIf a widget is not in a form, that widget will trigger a script rerun whenever a user changes its value. For widgets with keyed input (\nst.number_input\n,\nst.text_input\n,\nst.text_area\n), a new value triggers a rerun when the user clicks or tabs out of the widget. A user can also submit a change by pressing\nEnter\nwhile their cursor is active in the widget.\nOn the other hand if a widget is inside of a form, the script will not rerun when a user clicks or tabs out of that widget. For widgets inside a form, the script will rerun when the form is submitted and all widgets within the form will send their updated values to the Python backend.\nA user can submit a form using"
+      }
+    }
+  ],
+  "pages": {
+    "s1": {
+      "url": "https://docs.streamlit.io/develop/concepts/architecture/forms",
+      "text": "Using forms\nWhen you don't want to rerun your script with each input made by a user,\nst.form\nis here to help! Forms make it easy to batch user input into a single rerun. This guide to using forms provides examples and explains how users interact with forms.\nExample\nIn the following example, a user can set multiple parameters to update the map. As the user changes the parameters, the script will not rerun and the map will not update. When the user submits the form with the button labeled \"\nUpdate map\n\", the script reruns and the map updates.\nIf at any time the user clicks \"\nGenerate new points\n\" which is outside of the form, the script will rerun. If the user has any unsubmitted changes within the form, these will\nnot\nbe sent with the rerun. All changes made to a form will only be sent to the Python backend when the form itself is submitted.\nView source code\nexpand_more\nPython\nimport streamlit as st\nimport pandas as pd\nimport numpy as np\n\ndef get_data():\n    df = pd.DataFrame({\n        \"lat\": np.random.randn(200) / 50 + 37.76,\n        \"lon\": np.random.randn(200) / 50 + -122.4,\n        \"team\": ['A','B']*100\n    })\n    return df\n\nif st.button('Generate new points'):\n    st.session_state.df = get_data()\nif 'df' not in st.session_state:\n    st.session_state.df = get_data()\ndf = st.session_state.df\n\nwith st.form(\"my_form\"):\n    header = st.columns([1,2,2])\n    header[0].subheader('Color')\n    header[1].subheader('Opacity')\n    header[2].subheader('Size')\n\n    row1 = st.columns([1,2,2])\n    colorA = row1[0].color_picker('Team A', '#0000FF')\n    opacityA = row1[1].slider('A opacity', 20, 100, 50, label_visibility='hidden')\n    sizeA = row1[2].slider('A size', 50, 200, 100, step=10, label_visibility='hidden')\n\n    row2 = st.columns([1,2,2])\n    colorB = row2[0].color_picker('Team B', '#FF0000')\n    opacityB = row2[1].slider('B opacity', 20, 100, 50, label_visibility='hidden')\n    sizeB = row2[2].slider('B size', 50, 200, 100, step=10, label_visibility='hidden')\n\n    st.form_submit_button('Update map')\n\nalphaA = int(opacityA*255/100)\nalphaB = int(opacityB*255/100)\n\ndf['color'] = np.where(df.team=='A',colorA+f'{alphaA:02x}',colorB+f'{alphaB:02x}')\ndf['size'] = np.where(df.team=='A',sizeA, sizeB)\n\nst.map(df, size='size', color='color')\nBuilt with Streamlit 🎈\nFullscreen\nopen_in_new\nUser interaction\nIf a widget is not in a form, that widget will trigger a script rerun whenever a user changes its value. For widgets with keyed input (\nst.number_input\n,\nst.text_input\n,\nst.text_area\n), a new value triggers a rerun when the user clicks or tabs out of the widget. A user can also submit a change by pressing\nEnter\nwhile their cursor is active in the widget.\nOn the other hand if a widget is inside of a form, the script will not rerun when a user clicks or tabs out of that widget. For widgets inside a form, the script will rerun when the form is submitted and all widgets within the form will send their updated values to the Python backend.\nA user can submit a form using"
+    },
+    "s2": {
+      "url": "https://docs.streamlit.io/knowledge-base/using-streamlit/avoid-full-script-reruns",
+      "text": null
+    },
+    "s3": {
+      "url": "https://docs.streamlit.io/develop/api-reference/execution-flow/st.rerun",
+      "text": null
+    },
+    "s4": {
+      "url": "https://docs.streamlit.io/develop/concepts/design/performance",
+      "text": null
+    },
+    "s5": {
+      "url": "https://docs.streamlit.io/get-started/fundamentals/main-concepts",
+      "text": null
+    },
+    "s6": {
+      "url": "https://docs.streamlit.io/develop/api-reference/widgets/st.number_input",
+      "text": null
+    },
+    "s7": {
+      "url": "https://docs.streamlit.io/develop/concepts/architecture/session-state",
+      "text": null
+    },
+    "s8": {
+      "url": "https://docs.streamlit.io/develop/api-reference/data/st.data_editor?trk=article-ssr-frontend-pulse_little-text-block",
+      "text": null
+    },
+    "s9": {
+      "url": "https://docs.streamlit.io/develop/api-reference/execution-flow",
+      "text": null
+    },
+    "s10": {
+      "url": "https://docs.streamlit.io/develop/api-reference/widgets/st.text_input",
+      "text": null
+    },
+    "s11": {
+      "url": "https://docs.streamlit.io/develop/api-reference/widgets/st.selectbox",
+      "text": null
+    },
+    "s12": {
+      "url": "https://docs.streamlit.io/develop/api-reference/widgets/st.text_area",
+      "text": null
+    }
+  },
+  "answer": {
+    "status": "answered",
+    "answer": "依 Streamlit 官方文件：\n\n- **表單內的輸入值變更**：不會立刻讓程式重跑。使用者在 `st.form` 裡調整 widget 時，**腳本不會 rerun**；這些變更會先暫存在前端，直到表單提交才一起送到 Python 後端。\n- **按下提交按鈕**：會觸發 **一次 rerun**。官方明確說明，**表單提交時腳本會 rerun，且表單內所有 widget 的更新值會在這次 rerun 一起生效**。\n\n官方依據來自 `Using forms` 文件：\n> \"When you don't want to rerun your script with each input made by a user, `st.form` is here to help!\"\n> \"As the user changes the parameters, the script will not rerun... When the user submits the form ... the script reruns...\"\n> \"On the other hand if a widget is inside of a form, the script will not rerun when a user clicks or tabs out of that widget. For widgets inside a form, the script will rerun when the form is submitted and all widgets within the form will send their updated values to the Python backend.\"\n\n所以結論是：**表單內修改不重跑；按提交才重跑一次。**",
+    "source_ids": [
+      "s1"
+    ]
+  },
+  "stop": "answered",
+  "api_calls": 4
+}
