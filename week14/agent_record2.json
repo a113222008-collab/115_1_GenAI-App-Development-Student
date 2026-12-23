@@ -1,0 +1,97 @@
+{
+  "question": "Streamlit官方文件有沒有公布2.0版的確定發布日期？",
+  "model": "gpt-5.4-mini",
+  "steps": [
+    {
+      "turn": 1,
+      "tool": "search_official",
+      "arguments": {
+        "search_query": "2.0 release date announced",
+        "scope": "Streamlit"
+      },
+      "result": {
+        "summary": "If you mean **Streamlit 2.0**, I couldn’t find an announcement for a 2.0 release date in the official Streamlit docs. The docs currently show the latest official release as **1.69.0**, with a release date of **December 21, 2026**. ([docs.streamlit.io](https://docs.streamlit.io/develop/quick-reference/release-notes))\n\nIf you meant a different product’s “2.0” release, tell me which one and I’ll check the official docs.",
+        "candidates": [
+          {
+            "source_id": "s1",
+            "url": "https://docs.streamlit.io/develop/quick-reference/release-notes"
+          },
+          {
+            "source_id": "s2",
+            "url": "https://docs.streamlit.io/develop/quick-reference/release-notes/2026"
+          },
+          {
+            "source_id": "s3",
+            "url": "https://docs.streamlit.io/knowledge-base/using-streamlit/how-upgrade-latest-version-streamlit"
+          },
+          {
+            "source_id": "s4",
+            "url": "https://docs.streamlit.io/develop/quick-reference/prerelease"
+          },
+          {
+            "source_id": "s5",
+            "url": "https://docs.streamlit.io/get-started/why-streamlit"
+          },
+          {
+            "source_id": "s6",
+            "url": "https://docs.streamlit.io/develop/quick-reference"
+          },
+          {
+            "source_id": "s7",
+            "url": "https://docs.streamlit.io/knowledge-base/using-streamlit/sanity-checks"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "tool": "read_official_page",
+      "arguments": {
+        "source_id": "s1"
+      },
+      "result": {
+        "ok": true,
+        "text": "Release notes\nThis page lists highlights, bug fixes, and known issues for the latest release of Streamlit. If you're looking for information about nightly releases or experimental features, see\nPre-release features\n.\nUpgrade Streamlit\nstar\nTip\nTo upgrade to the latest version of Streamlit, run:\nTerminal\npip install --upgrade streamlit\nBreaking changes are extremely rare, so existing apps keep running and gain each release's new features, performance improvements, and security fixes. If you use Streamlit's\nagent skills\n, they update with Streamlit, so your coding agent writes for the version you run. To bring an older app up to date with newer features, ask your coding agent:\n/developing-with-streamlit Modernize my app\n. For details, see\nModernize an existing app\n.\nVersion 1.69.0 (latest)\nRelease date: December 21, 2026\nHighlights\n🧩 Introducing\nst.card\n, a titled container for dashboards. A card has a header with an icon, label, caption, and help tooltip, a body for any elements, and an optional\nelevated\nstyle with a drop shadow. Write to\ncard.header_extras\nto add compact controls or status chips to the right side of the header (\n#18124\n,\n#18265\n,\n#18282\n,\n#18354\n,\n#18420\n,\n#18423\n).\n📅\nst.date_input\nhas new\nenabled_dates\nand\ndisabled_dates\nparameters that let you allow or block specific dates and weekdays, for both single dates and ranges. A new\nquick_select_options\nparameter lets you define your own quick-select presets (\n#18144\n,\n#18163\n,\n#18355\n,\n#12331\n).\n📏 Button-like commands have a new\nsize\nparameter with\n\"small\"\n,\n\"medium\"\n, and\n\"large\"\noptions, so you can fit them into dense layouts such as toolbars, dashboards, and card headers. It is available on\nst.button\n,\nst.download_button\n,\nst.form_submit_button\n,\nst.link_button\n,\nst.popover\n,\nst.menu_button\n,\nst.pills\n, and\nst.segmented_control\n(\n#18122\n,\n#18218\n,\n#18241\n,\n#18419\n).\nNotable Changes\n🔄\nst.set_page_config\nhas a new\nrun_every\nparameter that refreshes the whole page on a timer, without blocking the app or installing\nstreamlit-autorefresh\n(\n#18373\n,\n#10485\n).\n🚪\nst.App\naccepts a zero-argument callable as its entrypoint, like\nst.Page\n. This lets a single Python file define both your ASGI app and your UI (\n#18381\n).\n🔑 You can customize the query parameters that\nst.logout()\nsends to your OIDC provider with the new\nlogout_params\nsetting in\nsecrets.toml\n. This fixes logout for AWS Cognito and lets Microsoft Entra skip its account picker (\n#18469\n).\n🔐 The\nclient.disableDataExport\nconfiguration option now also blocks chart and diagram image downloads, copy actions, and copy and cut in\nst.data_editor\n(\n#18053\n).\n🤖 The startup banner prints the Agent API OpenAPI and MCP server URLs when\nserver.enableAgentApi\nis on, and Streamlit recommends\nstreamlit skills\nin headless runs and after errors (\n#18335\n,\n#18468\n).\n🧪 AppTest has a new\nat.card\nproperty for\nst.card\ncontainers (\n#18124\n).\n📦 Streamlit installs\nwatchdog\non macOS, so file watching is event-based out of the box and the install banner is gone"
+      }
+    }
+  ],
+  "pages": {
+    "s1": {
+      "url": "https://docs.streamlit.io/develop/quick-reference/release-notes",
+      "text": "Release notes\nThis page lists highlights, bug fixes, and known issues for the latest release of Streamlit. If you're looking for information about nightly releases or experimental features, see\nPre-release features\n.\nUpgrade Streamlit\nstar\nTip\nTo upgrade to the latest version of Streamlit, run:\nTerminal\npip install --upgrade streamlit\nBreaking changes are extremely rare, so existing apps keep running and gain each release's new features, performance improvements, and security fixes. If you use Streamlit's\nagent skills\n, they update with Streamlit, so your coding agent writes for the version you run. To bring an older app up to date with newer features, ask your coding agent:\n/developing-with-streamlit Modernize my app\n. For details, see\nModernize an existing app\n.\nVersion 1.69.0 (latest)\nRelease date: December 21, 2026\nHighlights\n🧩 Introducing\nst.card\n, a titled container for dashboards. A card has a header with an icon, label, caption, and help tooltip, a body for any elements, and an optional\nelevated\nstyle with a drop shadow. Write to\ncard.header_extras\nto add compact controls or status chips to the right side of the header (\n#18124\n,\n#18265\n,\n#18282\n,\n#18354\n,\n#18420\n,\n#18423\n).\n📅\nst.date_input\nhas new\nenabled_dates\nand\ndisabled_dates\nparameters that let you allow or block specific dates and weekdays, for both single dates and ranges. A new\nquick_select_options\nparameter lets you define your own quick-select presets (\n#18144\n,\n#18163\n,\n#18355\n,\n#12331\n).\n📏 Button-like commands have a new\nsize\nparameter with\n\"small\"\n,\n\"medium\"\n, and\n\"large\"\noptions, so you can fit them into dense layouts such as toolbars, dashboards, and card headers. It is available on\nst.button\n,\nst.download_button\n,\nst.form_submit_button\n,\nst.link_button\n,\nst.popover\n,\nst.menu_button\n,\nst.pills\n, and\nst.segmented_control\n(\n#18122\n,\n#18218\n,\n#18241\n,\n#18419\n).\nNotable Changes\n🔄\nst.set_page_config\nhas a new\nrun_every\nparameter that refreshes the whole page on a timer, without blocking the app or installing\nstreamlit-autorefresh\n(\n#18373\n,\n#10485\n).\n🚪\nst.App\naccepts a zero-argument callable as its entrypoint, like\nst.Page\n. This lets a single Python file define both your ASGI app and your UI (\n#18381\n).\n🔑 You can customize the query parameters that\nst.logout()\nsends to your OIDC provider with the new\nlogout_params\nsetting in\nsecrets.toml\n. This fixes logout for AWS Cognito and lets Microsoft Entra skip its account picker (\n#18469\n).\n🔐 The\nclient.disableDataExport\nconfiguration option now also blocks chart and diagram image downloads, copy actions, and copy and cut in\nst.data_editor\n(\n#18053\n).\n🤖 The startup banner prints the Agent API OpenAPI and MCP server URLs when\nserver.enableAgentApi\nis on, and Streamlit recommends\nstreamlit skills\nin headless runs and after errors (\n#18335\n,\n#18468\n).\n🧪 AppTest has a new\nat.card\nproperty for\nst.card\ncontainers (\n#18124\n).\n📦 Streamlit installs\nwatchdog\non macOS, so file watching is event-based out of the box and the install banner is gone"
+    },
+    "s2": {
+      "url": "https://docs.streamlit.io/develop/quick-reference/release-notes/2026",
+      "text": null
+    },
+    "s3": {
+      "url": "https://docs.streamlit.io/knowledge-base/using-streamlit/how-upgrade-latest-version-streamlit",
+      "text": null
+    },
+    "s4": {
+      "url": "https://docs.streamlit.io/develop/quick-reference/prerelease",
+      "text": null
+    },
+    "s5": {
+      "url": "https://docs.streamlit.io/get-started/why-streamlit",
+      "text": null
+    },
+    "s6": {
+      "url": "https://docs.streamlit.io/develop/quick-reference",
+      "text": null
+    },
+    "s7": {
+      "url": "https://docs.streamlit.io/knowledge-base/using-streamlit/sanity-checks",
+      "text": null
+    }
+  },
+  "answer": {
+    "status": "answered",
+    "answer": "沒有。依 Streamlit 官方文件目前可讀到的版本資訊，只有列出最新版本 1.69.0 與其發布日期（2026 年 12 月 21 日），沒有看到「2.0 版」的確定發布日期公告。若你要，我也可以再幫你查官方的 pre-release 頁面確認是否有 2.0 的預告。",
+    "source_ids": [
+      "s1"
+    ]
+  },
+  "stop": "answered",
+  "api_calls": 4
+}
